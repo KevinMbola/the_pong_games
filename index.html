@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+  <title>Phaser Pong</title>
+  <style>
+    :root {
+      --bg: #062046;
+      --panel: #0d1f3f;
+      --line: #38bdf8;
+      --line2: #facc15;
+      --text: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.28) 0%, rgba(56, 189, 248, 0) 28%),
+        radial-gradient(circle at 85% 12%, rgba(250, 204, 21, 0.2) 0%, rgba(250, 204, 21, 0) 24%),
+        radial-gradient(circle at top, #20427a 0%, var(--bg) 58%);
+      color: var(--text);
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    .shell {
+      width: min(96vw, 980px);
+      padding: 16px;
+      border: 1px solid #3b82f6;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #15315f, var(--panel));
+      box-shadow: 0 14px 38px rgba(2, 6, 23, 0.55), 0 0 0 1px rgba(250, 204, 21, 0.16);
+    }
+
+    @media (max-width: 700px) {
+      .shell {
+        width: 100vw;
+        min-height: 100vh;
+        border-radius: 0;
+        padding: 12px;
+      }
+    }
+
+    .hud {
+      margin: 0 0 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      font-size: 14px;
+      color: #dbeafe;
+    }
+
+    #game {
+      width: 100%;
+      border: 1px solid #3b82f6;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #020617;
+      touch-action: none;
+    }
+
+    a {
+      color: var(--line);
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <p class="hud">
+      <span>Controls: keyboard on desktop, slide rail in portrait mobile mode</span>
+      <span>Rooms are levels: unlock higher tiers with wins and earn coins per match</span>
+    </p>
+    <div id="game"></div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
+  <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+  <script src="/game.js"></script>
+</body>
+</html>
